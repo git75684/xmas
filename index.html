@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merry Christmas!  Original artwork by Dawn</title>
+<!-- HTML and JavaScript by Claude Code/Opus 5.5 (Derek is not a web developer) -->
+<style>
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: radial-gradient(ellipse at center, #1d3b2f 0%, #0c1a14 70%, #060d0a 100%);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  #card {
+    position: relative;
+    /* keep the painting's aspect ratio (1835 x 2675) and fit the viewport */
+    height: min(94vh, calc(94vw * 2675 / 1835));
+    aspect-ratio: 1835 / 2675;
+    box-shadow: 0 10px 40px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.05);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  #card img, #card canvas {
+    position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  }
+  #card svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+  /* Z003 (URW Zapf Chancery clone), subset to the card's letters and embedded. */
+  @font-face {
+    font-family: "CardScript";
+    src: url(data:font/woff2;base64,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) format("woff2");
+  }
+  .greeting {
+    font-family: "CardScript", "Z003", "URW Chancery L", "Apple Chancery", "Monotype Corsiva", cursive;
+    text-anchor: middle;
+    opacity: 0;
+    animation: fadeUp 2.5s ease-out 0.6s forwards;
+  }
+  .greeting.line2 { animation-delay: 1.6s; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .greeting { animation: none; opacity: 1; }
+  }
+  #card canvas { pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="card">
+  <img src="20261211_202542.jpg" alt="Watercolour painting of three Christmas baubles hanging from a pine branch">
+  <svg viewBox="0 0 1835 2675" preserveAspectRatio="none" aria-label="Merry Christmas from Derek &amp; Dawn" role="img">
+    <defs>
+      <!-- deep festive red, lighter in the middle -->
+      <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#c8263a"/>
+        <stop offset="0.55" stop-color="#9e1028"/>
+        <stop offset="1" stop-color="#6e0618"/>
+      </linearGradient>
+      <!-- gold with a moving shine -->
+      <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="-600" y1="0" x2="0" y2="0" spreadMethod="pad">
+        <stop offset="0" stop-color="#9a7020"/>
+        <stop offset="0.42" stop-color="#b98a2c"/>
+        <stop offset="0.5" stop-color="#fff2b8"/>
+        <stop offset="0.58" stop-color="#b98a2c"/>
+        <stop offset="1" stop-color="#9a7020"/>
+        <animateTransform attributeName="gradientTransform" type="translate"
+          values="300 0; 2400 0; 2400 0" keyTimes="0; 0.55; 1" dur="6s" begin="3s" repeatCount="indefinite"/>
+      </linearGradient>
+      <filter id="shadow" x="-10%" y="-30%" width="120%" height="160%">
+        <feDropShadow dx="3" dy="5" stdDeviation="4" flood-color="#5a3a10" flood-opacity="0.35"/>
+      </filter>
+    </defs>
+    <g filter="url(#shadow)">
+      <text class="greeting" x="917.5" y="2455" font-size="190"
+            fill="url(#red)" stroke="url(#gold)" stroke-width="3.5" paint-order="stroke">Merry Christmas</text>
+      <text class="greeting line2" x="917.5" y="2600" font-size="105"
+            fill="url(#gold)">from Derek &amp; Dawn</text>
+    </g>
+  </svg>
+  <canvas id="fx"></canvas>
+</div>
+<script>
+// Outline points of the visible bauble edges, in pixels of the original 1835x2675 image.
+const EDGES={"yellow":[1319,1957,1319,1964,1319,1970,1319,1976,1318,1982,1318,1988,1317,1995,1316,2001,1316,2007,1315,2013,1314,2019,1312,2025,1311,2031,1310,2037,1308,2043,1307,2049,1305,2055,1303,2061,1302,2067,1300,2073,1298,2079,1295,2085,1293,2090,1291,2096,1288,2102,1286,2108,1283,2113,1280,2119,1277,2124,1274,2130,1271,2135,1268,2140,1265,2146,1262,2151,1258,2156,1255,2161,1251,2166,1247,2171,1244,2176,1240,2181,1236,2186,1232,2190,1228,2195,1224,2200,1219,2204,1215,2209,1211,2213,1206,2217,1201,2221,1197,2226,1192,2230,1187,2234,1182,2237,1178,2241,1173,2245,1167,2248,1162,2252,1157,2255,1152,2259,1147,2262,1141,2265,1136,2268,1131,2271,1125,2274,1119,2277,1114,2279,1108,2282,1103,2284,1097,2287,1091,2289,1085,2291,1079,2293,1073,2295,1068,2297,1062,2299,1056,2301,1050,2302,1044,2304,1038,2305,1031,2306,1025,2307,1019,2308,1013,2309,1007,2310,1001,2311,995,2311,988,2312,982,2312,976,2312,970,2313,964,2313,957,2313,951,2312,945,2312,939,2312,933,2311,927,2311,920,2310,914,2309,908,2308,902,2307,896,2306,890,2305,884,2304,878,2302,872,2301,866,2299,860,2297,854,2295,848,2293,842,2291,836,2289,831,2287,825,2284,819,2282,814,2279,808,2277,802,2274,797,2271,791,2268,786,2265,781,2262,775,2259,770,2255,765,2252,760,2248,755,2245,750,2241,745,2237,740,2234,735,2230,731,2226,726,2221,721,2217,717,2213,712,2209,708,2204,704,2200,700,2195,696,2190,692,2186,688,2181,684,2176,680,2171,676,2166,673,2161,669,2156,666,2151,662,2146,659,2140,656,2135,653,2130,650,2124,647,2119,644,2113,642,2108,639,2102,637,2096,634,2090,632,2085,630,2079,628,2073,626,2067,624,2061,622,2055,621,2049,619,2043,618,2037,616,2031,615,2025,614,2019,613,2013,612,2007,611,2001,610,1995,610,1988,609,1982,609,1976,609,1970,608,1964,608,1957,608,1951,609,1945,609,1939,609,1933,610,1926,610,1920,611,1914,612,1908,613,1902,614,1896,615,1890,616,1884,618,1877,619,1871,621,1865,622,1859,624,1854,626,1848,628,1842,630,1836,632,1830,634,1824,637,1819,639,1813,642,1807,644,1802,647,1796,650,1791,653,1785,656,1780,659,1774,662,1769,666,1764,669,1759,673,1754,676,1749,680,1744,684,1739,688,1734,692,1729,696,1724,700,1720,704,1715,708,1711,712,1706,717,1702,721,1698,726,1693,731,1689,735,1685,740,1681,745,1677,750,1674,755,1670,760,1666,765,1663,770,1659,775,1656,781,1653,786,1650,791,1647,797,1644,802,1641,808,1638,814,1635,819,1633,825,1630,831,1628,836,1626,842,1624,848,1621,854,1619,860,1618,866,1616,1062,1616,1068,1618,1073,1619,1079,1621,1085,1624,1091,1626,1097,1628,1103,1630,1108,1633,1114,1635,1119,1638,1125,1641,1131,1644,1136,1647,1141,1650,1147,1653,1152,1656,1157,1659,1162,1663,1167,1666,1173,1670,1178,1674,1182,1677,1187,1681,1192,1685,1197,1689,1201,1693,1206,1698,1211,1702,1215,1706,1219,1711,1224,1715,1228,1720,1232,1724,1236,1729,1240,1734,1244,1739,1247,1744,1251,1749,1255,1754,1258,1759,1262,1764,1265,1769,1268,1774,1271,1780,1274,1785,1277,1791,1280,1796,1283,1802,1286,1807,1288,1813,1291,1819,1293,1824,1295,1830,1298,1836,1300,1842,1302,1848,1303,1854,1305,1859,1307,1865,1308,1871,1310,1877,1311,1884,1312,1890,1314,1896,1315,1902,1316,1908,1316,1914,1317,1920,1318,1926,1318,1933,1319,1939,1319,1945,1319,1951],"blue":[1601,1582,1601,1588,1601,1594,1601,1599,1600,1605,1600,1611,1599,1617,1598,1623,1597,1628,1596,1634,1595,1640,1594,1646,1592,1651,1591,1657,1589,1662,1588,1668,1586,1673,1584,1679,1582,1684,1579,1690,1577,1695,1575,1700,1572,1706,1570,1711,1567,1716,1564,1721,1561,1726,1558,1731,1555,1736,1551,1741,1548,1745,1545,1750,1541,1755,1537,1759,1534,1764,1530,1768,1526,1772,1522,1777,1518,1781,1513,1785,1509,1789,1505,1793,1500,1796,1496,1800,1491,1804,1487,1807,1482,1810,1477,1814,1472,1817,1467,1820,1462,1823,1457,1826,1452,1828,1447,1831,1442,1834,1436,1836,1431,1838,1425,1841,1420,1843,1415,1845,1409,1846,1403,1848,1398,1850,1392,1851,1387,1853,1381,1854,1375,1855,1369,1856,1364,1857,1358,1858,1352,1859,1346,1859,1341,1860,1335,1860,1329,1860,1323,1860,1317,1860,1311,1860,1306,1860,1047,1611,1046,1605,1046,1599,1045,1594,1045,1588,1045,1582,1045,1576,1045,1570,1046,1565,1046,1559,1047,1553,1047,1547,1048,1541,1049,1536,1050,1530,1051,1524,1052,1518,1054,1513,1055,1507,1057,1502,1059,1496,1060,1491,1062,1485,1065,1480,1067,1474,1069,1469,1071,1464,1074,1458,1077,1453,1079,1448,1082,1443,1085,1438,1088,1433,1091,1428,1095,1423,1098,1419,1102,1414,1105,1409,1109,1405,1113,1400,1116,1396,1120,1392,1124,1387,1129,1383,1133,1379,1137,1375,1141,1371,1146,1368,1150,1364,1155,1360,1160,1357,1164,1354,1169,1350,1174,1347,1179,1344,1184,1341,1189,1338,1194,1336,1199,1333,1205,1330,1210,1328,1215,1326,1221,1323,1226,1321,1232,1319,1237,1318,1243,1316,1248,1314,1398,1314,1403,1316,1409,1318,1415,1319,1420,1321,1425,1323,1431,1326,1436,1328,1442,1330,1447,1333,1452,1336,1457,1338,1462,1341,1467,1344,1472,1347,1477,1350,1482,1354,1487,1357,1491,1360,1496,1364,1500,1368,1505,1371,1509,1375,1513,1379,1518,1383,1522,1387,1526,1392,1530,1396,1534,1400,1537,1405,1541,1409,1545,1414,1548,1419,1551,1423,1555,1428,1558,1433,1561,1438,1564,1443,1567,1448,1570,1453,1572,1458,1575,1464,1577,1469,1579,1474,1582,1480,1584,1485,1586,1491,1588,1496,1589,1502,1591,1507,1592,1513,1594,1518,1595,1524,1596,1530,1597,1536,1598,1541,1599,1547,1600,1553,1600,1559,1601,1565,1601,1570,1601,1576],"teal":[590,1939,587,1937,583,1935,579,1933,576,1932,573,1929,570,1926,566,1924,562,1922,559,1920,555,1918,552,1916,549,1914,545,1912,542,1910,538,1908,535,1905,532,1903,528,1901,525,1898,522,1896,518,1894,515,1891,512,1889,509,1886,506,1884,502,1882,499,1879,496,1877,492,1875,489,1872,486,1870,483,1867,480,1864,477,1861,474,1859,471,1856,468,1853,466,1849,463,1847,460,1844,457,1842,455,1838,452,1835,449,1832,447,1829,444,1826,442,1822,439,1819,437,1816,434,1813,432,1810,430,1806,428,1803,425,1800,424,1796,421,1793,419,1790,417,1786,416,1782,413,1779,411,1776,409,1772,407,1769,405,1766,402,1762,401,1758,399,1755,398,1751,397,1747,395,1744,393,1740,391,1737,389,1733,386,1730,385,1726,383,1723,381,1719,379,1716,378,1712,376,1709,374,1705,373,1701,371,1698,370,1694,368,1690,367,1687,365,1683,365,1679,363,1675,362,1672,362,1668,360,1664,359,1660,359,1656,358,1652,358,1648,357,1644,357,1640,356,1636,355,1633,355,1628,354,1625,353,1621,353,1617,353,1613,352,1609,351,1605,351,1601,351,1598,350,1593,350,1590,349,1586,348,1582,348,1578,347,1574,347,1570,346,1567,345,1563,345,1559,344,1555,344,1551,344,1547,344,1543,344,1539,343,1536,343,1532,342,1528,342,1524,342,1520,342,1516,342,1512,342,1508,342,1504,342,1500,343,1497,343,1493,342,1489,342,1485,343,1481,343,1477,344,1473,345,1469,345,1465,346,1462,347,1458,350,1454,350,1450,352,1447,353,1443,353,1439,353,1435,354,1431,355,1427,356,1424,356,1420,357,1416,358,1412,359,1409,361,1405,362,1401,363,1398,364,1394,365,1390,367,1386,368,1383,369,1379,370,1375,371,1372,373,1368,374,1365,375,1361,377,1357,378,1354,381,1350,382,1347,385,1344,387,1341,390,1338,391,1334,395,1331,397,1328,399,1325,401,1322,403,1319,405,1315,407,1312,409,1309,410,1305,412,1302,415,1299,417,1296,419,1293,422,1290,424,1287,426,1284,428,1281,430,1277,433,1275,435,1272,439,1270,441,1267,444,1264,446,1261,448,1258,450,1255,453,1252,456,1249,458,1247,461,1244,464,1241,466,1239,469,1236,471,1233,475,1231,477,1228,479,1225,482,1223,485,1220,487,1217,491,1216,494,1214,497,1211,500,1209,503,1207,506,1204,508,1202,511,1199,514,1197,516,1194,520,1192,523,1190,525,1187,528,1185,531,1182,534,1180,538,1179,541,1177,544,1175,547,1173,549,1170,552,1168,555,1165,559,1164,562,1161,565,1160,568,1158,571,1156,574,1154,577,1152,581,1151,584,1149,588,1147,591,1146,594,1144,597,1141,600,1140,604,1138,607,1136,610,1135,613,1132,617,1131,620,1129,624,1128,627,1125,630,1124,633,1123,637,1121,640,1120,644,1119,647,1118,651,1116,655,1115,658,1114,662,1113,665,1112,669,1111,672,1108,675,1107,679,1106,682,1104,686,1103,689,1101,693,1098,904,1096,907,1098,911,1099,914,1100,918,1101,921,1103,925,1105,928,1107,932,1108,935,1109,939,1110,943,1112,946,1113,967,1113,967,1122,969,1127,973,1129,976,1130,979,1132,983,1133,986,1135,989,1137,993,1138,996,1140,1000,1142,1003,1144,1006,1146,1009,1148,1013,1150,1016,1152,1019,1154,1022,1156,1025,1158,1029,1160,1032,1162,1035,1164,1038,1165,1042,1167,1045,1169,1049,1170,1052,1172,1055,1174,1058,1176,1061,1179,1064,1181,1067,1184,1070,1187,1073,1189,1075,1192,1078,1194,1081,1197,1084,1199,1087,1202,1089,1205,1091,1208,1094,1210,1097,1213,1100,1216,1102,1218,1105,1221,1107,1224,1110,1227,1113,1230,1115,1232,1118,1235,1120,1238,1122,1241,1126,1243,1128,1246,1132,1248,1134,1251,1138,1253,1140,1256,1142,1259,1145,1262,1149,1264,1151,1267,1153,1270,1156,1273,1159,1276,1162,1278,1164,1281,1167,1284,1170,1287,1172,1290,1174,1294,1176,1297,1178,1300,1180,1304,1182,1307,1184,1310,1186,1314,1187,1317,1189,1321,879,1095]};
+(() => {
+  const IMG_W = 1835, IMG_H = 2675;
+  // Approximate centres, used to order the outline points around each bauble.
+  const CENTRES = { yellow: [964, 1957], blue: [1323, 1582], teal: [805, 1519] };
+  // Sparkle tints per bauble (warm white / gold / icy).
+  const TINTS = {
+    yellow: ['255,244,200', '255,226,140'],
+    blue:   ['225,235,255', '190,215,255'],
+    teal:   ['220,255,245', '255,240,200'],
+  };
+
+  // Build ordered point lists.
+  const edges = {};
+  let total = 0;
+  for (const [name, flat] of Object.entries(EDGES)) {
+    const [cx, cy] = CENTRES[name];
+    const pts = [];
+    for (let i = 0; i < flat.length; i += 2) {
+      const x = flat[i], y = flat[i + 1];
+      const a = Math.atan2(y - cy, x - cx);
+      pts.push({ x, y, a, nx: Math.cos(a), ny: Math.sin(a) });
+    }
+    pts.sort((p, q) => p.a - q.a);
+    edges[name] = pts;
+    total += pts.length;
+  }
+  const names = Object.keys(edges);
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canvas = document.getElementById('fx');
+  const ctx = canvas.getContext('2d');
+  let scale = 1, dpr = 1;
+
+  function resize() {
+    const r = canvas.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(r.width * dpr);
+    canvas.height = Math.round(r.height * dpr);
+    scale = canvas.width / IMG_W;
+  }
+  window.addEventListener('resize', resize);
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
+  resize();
+
+  // Pre-rendered soft glow sprite.
+  const glow = document.createElement('canvas');
+  glow.width = glow.height = 128;
+  {
+    const g = glow.getContext('2d');
+    const grd = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    grd.addColorStop(0, 'rgba(255,255,255,1)');
+    grd.addColorStop(0.15, 'rgba(255,250,225,0.8)');
+    grd.addColorStop(0.45, 'rgba(255,225,150,0.25)');
+    grd.addColorStop(1, 'rgba(255,215,120,0)');
+    g.fillStyle = grd;
+    g.fillRect(0, 0, 128, 128);
+  }
+
+  const sparkles = [];
+  const rand = (a, b) => a + Math.random() * (b - a);
+
+  function pickBauble() {
+    // Weighted by outline length so sparkles are spread evenly along all edges.
+    let r = Math.random() * total;
+    for (const n of names) { r -= edges[n].length; if (r < 0) return n; }
+    return names[0];
+  }
+
+  function spawn(name, pt, opts = {}) {
+    const p = pt || edges[name][(Math.random() * edges[name].length) | 0];
+    const tint = TINTS[name][Math.random() < 0.6 ? 0 : 1];
+    // Sit right on the edge, nudged slightly in or out.
+    const off = rand(-6, 10);
+    sparkles.push({
+      x: p.x + p.nx * off + rand(-3, 3),
+      y: p.y + p.ny * off + rand(-3, 3),
+      size: opts.size ?? (Math.random() < 0.12 ? rand(38, 60) : rand(14, 30)),
+      life: opts.life ?? rand(0.7, 1.8),
+      age: 0,
+      rot: rand(0, Math.PI / 4),
+      spin: rand(-0.6, 0.6),
+      tint,
+      rays: Math.random() < 0.25 ? 8 : 4,
+      // drift gently outward from the bauble
+      vx: p.nx * rand(2, 10), vy: p.ny * rand(2, 10) - rand(0, 4),
+    });
+  }
+
+  // Occasional glint that runs along part of a bauble's edge, like light catching it.
+  const sweeps = [];
+  function startSweep() {
+    const name = pickBauble();
+    const pts = edges[name];
+    const len = Math.min(pts.length, (pts.length * rand(0.2, 0.45)) | 0);
+    sweeps.push({
+      name, start: (Math.random() * pts.length) | 0, len,
+      dir: Math.random() < 0.5 ? 1 : -1,
+      t: 0, dur: rand(1.2, 2.2), last: -1,
+    });
+  }
+
+  function drawSparkle(s) {
+    const t = s.age / s.life;                 // 0..1
+    const env = Math.sin(Math.PI * t);         // fade in, fade out
+    const flick = 0.85 + 0.15 * Math.sin(s.age * 40 + s.x); // subtle twinkle
+    const a = env * flick;
+    if (a <= 0.01) return;
+    const sz = s.size * (0.4 + 0.6 * env) * scale;
+    const x = s.x * scale, y = s.y * scale;
+
+    // Glow
+    ctx.globalAlpha = a * 0.9;
+    const gs = sz * 1.6;
+    ctx.drawImage(glow, x - gs / 2, y - gs / 2, gs, gs);
+
+    // Star rays
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(s.rot + s.spin * s.age);
+    ctx.globalAlpha = a;
+    ctx.fillStyle = `rgb(${s.tint})`;
+    for (let i = 0; i < s.rays; i++) {
+      const long = i % 2 === 0 || s.rays === 4;
+      const L = (long ? sz : sz * 0.55);
+      const w = Math.max(0.7, sz * (long ? 0.07 : 0.05));
+      ctx.beginPath();
+      ctx.moveTo(0, -w);
+      ctx.lineTo(L, 0);
+      ctx.lineTo(0, w);
+      ctx.closePath();
+      ctx.fill();
+      ctx.rotate((Math.PI * 2) / s.rays);
+    }
+    // bright core
+    ctx.fillStyle = '#fff';
+    ctx.beginPath();
+    ctx.arc(0, 0, Math.max(0.8, sz * 0.09), 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  const RATE = reduced ? 4 : 22;      // ambient sparkles per second
+  let acc = 0, sweepTimer = 1.5, last = performance.now();
+
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+
+    // ambient sparkles
+    acc += dt * RATE;
+    while (acc >= 1) { acc -= 1; spawn(pickBauble()); }
+
+    // edge sweeps
+    if (!reduced) {
+      sweepTimer -= dt;
+      if (sweepTimer <= 0) { startSweep(); sweepTimer = rand(2.5, 5); }
+      for (let i = sweeps.length - 1; i >= 0; i--) {
+        const w = sweeps[i];
+        w.t += dt;
+        const k = Math.min(w.len - 1, Math.floor((w.t / w.dur) * w.len));
+        const pts = edges[w.name];
+        for (let j = w.last + 1; j <= k; j += 1) {
+          if (j % 3) continue;   // every third point along the arc
+          const n = pts.length;
+          const p = pts[(((w.start + w.dir * j) % n) + n) % n];
+          spawn(w.name, p, { size: rand(10, 24), life: rand(0.5, 1.0) });
+        }
+        w.last = k;
+        if (w.t >= w.dur) sweeps.splice(i, 1);
+      }
+    }
+
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let i = sparkles.length - 1; i >= 0; i--) {
+      const s = sparkles[i];
+      s.age += dt;
+      if (s.age >= s.life) { sparkles.splice(i, 1); continue; }
+      s.x += s.vx * dt; s.y += s.vy * dt;
+      drawSparkle(s);
+    }
+    ctx.globalAlpha = 1;
+    if (location.hash === '#debug') {
+      // Show the traced outlines so alignment can be checked.
+      ctx.fillStyle = 'red';
+      for (const n of names) for (const p of edges[n]) {
+        ctx.fillRect(p.x * scale - 2, p.y * scale - 2, 4, 4);
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
